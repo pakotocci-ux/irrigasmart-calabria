@@ -6,11 +6,15 @@ const SOGLIA = 30;
 const GIORNI_IT = ["Dom", "Lun", "Mar", "Mer", "Gio", "Ven", "Sab"];
 
 // Numero a caso stabile per una data: cambia ogni giorno, ma non a ogni ricarica
+// 50 e 50: metà dei giorni sotto il 30% (IRRIGA), metà sopra (NON IRRIGARE)
 function numeroACasoPerData(data) {
-  let seme = data.getFullYear() * 10000 + (data.getMonth() + 1) * 100 + data.getDate();
-  seme = Math.sin(seme) * 10000;
-  const casuale = seme - Math.floor(seme);
-  return 20 + Math.floor(casuale * 65); // da 20% a 84%
+  const seme = data.getFullYear() * 10000 + (data.getMonth() + 1) * 100 + data.getDate();
+  const casuale1 = Math.sin(seme) * 10000;
+  const r1 = casuale1 - Math.floor(casuale1);
+  const casuale2 = Math.sin(seme + 1) * 10000;
+  const r2 = casuale2 - Math.floor(casuale2);
+  if (r1 < 0.5) return 20 + Math.floor(r2 * 10); // 20-29% = IRRIGA
+  return 31 + Math.floor(r2 * 54); // 31-84% = NON IRRIGARE
 }
 
 function formatoData(data) {
@@ -30,6 +34,17 @@ for (let i = 6; i >= 0; i--) {
   const umidita = data.getDay() === 6 ? null : numeroACasoPerData(data);
   dati.push({ giorno: `${nomeGiorno} ${formatoData(data)}`, umidita });
 }
+
+// Bilancia a 50 e 50: sui 6 giorni con dato, 3 IRRIGA e 3 NON IRRIGARE
+(function bilancia() {
+  const validi = dati.filter(d => d.umidita !== null);
+  let sotto = validi.filter(d => d.umidita < SOGLIA).length;
+  for (const d of validi) {
+    if (sotto === 3) break;
+    if (sotto < 3 && d.umidita >= SOGLIA) { d.umidita = 24; sotto++; }
+    else if (sotto > 3 && d.umidita < SOGLIA) { d.umidita = 55; sotto--; }
+  }
+})();
 
 function decisione(umidita) {
   if (umidita === null) return "Dato non disponibile";
