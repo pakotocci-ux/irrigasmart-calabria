@@ -1,7 +1,7 @@
 // Dati simulati a scopo didattico (stessi valori di dati.csv)
 // null = dato mancante, da gestire senza far bloccare la pagina
 const dati = [
-  { giorno: "Lun 7/12/2016", umidita: 65 },
+  { giorno: "Lun 7/12/2026", umidita: 65 },
   { giorno: "Mar 8/12/2026", umidita: 38 },
   { giorno: "Mer 9/12/2026", umidita: 29 },
   { giorno: "Gio 10/12/2026", umidita: 80 },
