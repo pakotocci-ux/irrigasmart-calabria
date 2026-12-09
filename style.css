@@ -1,0 +1,31 @@
+body {
+  font-family: system-ui, sans-serif;
+  background: #f2f7f2;
+  color: #1c2b1c;
+  margin: 0;
+  padding: 24px;
+}
+
+main { max-width: 720px; margin: 0 auto; }
+
+h1 { color: #1b6b2e; }
+h2 { margin-top: 32px; }
+
+#stato {
+  background: white;
+  border: 1px solid #cfe3cf;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+#avviso { font-size: 1.4rem; font-weight: bold; }
+
+table { width: 100%; border-collapse: collapse; background: white; }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+
+.barra {
+  height: 18px;
+  background: #2e9e4f;
+  margin: 6px 0 12px;
+  border-radius: 4px;
+}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IrrigaSmart Calabria</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>IrrigaSmart Calabria</h1>
+    <p>Dashboard per decidere quando irrigare, in base all'umidità del terreno.</p>
+
+    <section id="stato">
+      <h2>Stato di oggi</h2>
+      <p id="avviso">Caricamento dati...</p>
+      <p id="dettaglio"></p>
+    </section>
+
+    <section>
+      <h2>Ultimi 7 giorni</h2>
+      <div id="grafico"></div>
+      <table>
+        <thead>
+          <tr><th>Giorno</th><th>Umidità</th><th>Decisione</th></tr>
+        </thead>
+        <tbody id="tabella"></tbody>
+      </table>
+      <p><small>Dati simulati a scopo didattico. Soglia: irriga se l'umidità scende sotto il 30%.</small></p>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
