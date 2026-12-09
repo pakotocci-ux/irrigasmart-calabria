@@ -3,18 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IrrigaSmart Calabria</title>
+  <title>IrrigaSmart Calabria — Dashboard irrigazione</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
-    <h1>IrrigaSmart Calabria</h1>
-    <p>Dashboard per decidere quando irrigare, in base all'umidità del terreno.</p>
+    <header class="hero">
+      <p class="eyebrow">Calabria • Agricoltura smart</p>
+      <h1>IrrigaSmart Calabria</h1>
+      <p class="subtitle">Dashboard per decidere quando irrigare, in base all'umidità del terreno.</p>
+    </header>
 
     <section id="stato">
       <h2>Stato di oggi</h2>
       <p id="avviso">Caricamento dati...</p>
       <p id="dettaglio"></p>
+      <p class="soglia">Soglia: irriga se l'umidità scende sotto il 30%.</p>
     </section>
 
     <section>
@@ -28,6 +32,10 @@
       </table>
       <p><small>Dati simulati a scopo didattico. Soglia: irriga se l'umidità scende sotto il 30%.</small></p>
     </section>
+
+    <footer>
+      <small>IrrigaSmart Calabria — progetto portfolio di Pasquale • GitHub: pakotocci-ux/irrigasmart-calabria</small>
+    </footer>
   </main>
   <script src="script.js"></script>
 </body>
